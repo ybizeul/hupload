@@ -12,7 +12,7 @@ jobs:
     steps:
 
         # Checkout code
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@v7
           with:
             fetch-depth: 0
 
@@ -26,7 +26,7 @@ jobs:
 
         # Build web ui
         - name: Use Node.js 21.x
-          uses: actions/setup-node@v3
+          uses: actions/setup-node@v7
           with:
               node-version: 21.x
         - run: yarn install
@@ -35,12 +35,12 @@ jobs:
           working-directory: ./html
 
         # Build go binary
-        - uses: actions/setup-go@v4
+        - uses: actions/setup-go@v7
           with:
               go-version: stable
 
         # Publish binary release
-        - uses: goreleaser/goreleaser-action@v4
+        - uses: goreleaser/goreleaser-action@v7
           with:
               distribution: goreleaser
               version: latest
@@ -50,6 +50,6 @@ jobs:
             GITHUB_TOKEN: ${{ github.token }}
 
         # Build docker image
-        - uses: ko-build/setup-ko@v0.6
+        - uses: ko-build/setup-ko@v0.10
         - run: GOFLAGS="-ldflags=-X=main.version=$VERSION" ko build -B --platform all --sbom none --tags "$VERSION,latest"
           working-directory: ./hupload
