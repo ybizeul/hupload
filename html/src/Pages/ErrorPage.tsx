@@ -1,17 +1,17 @@
 import { Center, Stack, Text } from "@mantine/core";
-import { Icon, IconExclamationCircle, IconHandStop, IconHelpHexagon, IconProps } from "@tabler/icons-react";
-import React, { ForwardRefExoticComponent, RefAttributes } from "react";
+import { IconExclamationCircle, IconHandStop, IconHelpHexagon, IconProps } from "@tabler/icons-react";
+import React, { ComponentType } from "react";
 import { useSearchParams } from "react-router-dom";
 
 interface ErrorPretty {
     title: string
-    icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>
+    icon: ComponentType<IconProps>
 }
 
 interface ErrorProps {
     text?: string
     subText?: string|null
-    icon?: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>
+    icon?: ComponentType<IconProps>
 }
 
 export function ErrorPage(props: ErrorProps) {
