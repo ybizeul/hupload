@@ -1,16 +1,16 @@
 import './Message.css';
 
-import { TypographyStylesProvider, TypographyStylesProviderProps } from "@mantine/core";
+import { Typography, TypographyProps } from "@mantine/core";
 import { marked } from 'marked';
 
 interface MessageProps {
     value: string;
 }
-export function Message(props: MessageProps&TypographyStylesProviderProps){
-    const { value } = props;
+export function Message(props: MessageProps&TypographyProps){
+    const { value, ...typographyProps } = props;
     return (
-        <TypographyStylesProvider {...props} flex="1" fs="sm" maw="100%">
+        <Typography {...typographyProps} flex="1" fs="sm" maw="100%">
             <div className="message" dangerouslySetInnerHTML={{ __html: marked.parse(value)}}></div>
-        </TypographyStylesProvider>
+        </Typography>
     )
 }
