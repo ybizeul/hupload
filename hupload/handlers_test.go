@@ -1944,3 +1944,128 @@ func TestHealth(t *testing.T) {
 		}
 	})
 }
+
+func TestExpiredShare(t *testing.T) {
+	for name, cfg := range cfgs {
+		if !cfg.Enabled {
+			continue
+		}
+		t.Run(name, func(t *testing.T) {
+			h := getHupload(t, cfg.Config)
+			t.Cleanup(func() { cfg.Cleanup(h) })
+			api := h.API
+
+			shareName := "expiredshare"
+			makeShare(t, h, shareName, "admin", storage.Options{
+				Exposure: "both",
+				Validity: -1,
+			})
+			t.Cleanup(func() {
+				_ = h.Config.Storage.DeleteShare(context.Background(), shareName)
+			})
+			makeItem(t, h, shareName, "file1.txt", 1024)
+
+			t.Run("Guest getItem via API should return 410 Gone", func(t *testing.T) {
+				req := httptest.NewRequest("GET", path.Join("/api/v1/shares", shareName, "items", "file1.txt"), nil)
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusGone {
+					t.Errorf("Expected status %d, got %d", http.StatusGone, w.Code)
+				}
+			})
+
+			t.Run("Guest getItem via /d/ should return 410 Gone", func(t *testing.T) {
+				req := httptest.NewRequest("GET", path.Join("/d", shareName, "file1.txt"), nil)
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusGone {
+					t.Errorf("Expected status %d, got %d", http.StatusGone, w.Code)
+				}
+			})
+
+			t.Run("Authenticated getItem should succeed on expired share", func(t *testing.T) {
+				req := httptest.NewRequest("GET", path.Join("/api/v1/shares", shareName, "items", "file1.txt"), nil)
+				req.SetBasicAuth("admin", "hupload")
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusOK {
+					t.Errorf("Expected status %d, got %d", http.StatusOK, w.Code)
+				}
+			})
+
+			t.Run("Guest downloadShare should return 410 Gone", func(t *testing.T) {
+				req := httptest.NewRequest("GET", path.Join("/d", shareName), nil)
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusGone {
+					t.Errorf("Expected status %d, got %d", http.StatusGone, w.Code)
+				}
+			})
+
+			t.Run("Authenticated downloadShare should succeed on expired share", func(t *testing.T) {
+				req := httptest.NewRequest("GET", path.Join("/d", shareName), nil)
+				req.SetBasicAuth("admin", "hupload")
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusOK {
+					t.Errorf("Expected status %d, got %d", http.StatusOK, w.Code)
+				}
+			})
+
+			t.Run("Guest postItem should return 410 Gone", func(t *testing.T) {
+				fileSize := 1024
+				pr, ct := multipartWriter(fileSize)
+				req := httptest.NewRequest("POST", path.Join("/api/v1/shares", shareName, "items", "upload.txt"), pr)
+				req.Header.Set("Content-Type", ct)
+				req.Header.Set("FileSize", fmt.Sprintf("%d", fileSize))
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusGone {
+					t.Errorf("Expected status %d, got %d", http.StatusGone, w.Code)
+				}
+			})
+
+			t.Run("Authenticated postItem should succeed on expired share", func(t *testing.T) {
+				fileSize := 1024
+				pr, ct := multipartWriter(fileSize)
+				req := httptest.NewRequest("POST", path.Join("/api/v1/shares", shareName, "items", "upload.txt"), pr)
+				req.SetBasicAuth("admin", "hupload")
+				req.Header.Set("Content-Type", ct)
+				req.Header.Set("FileSize", fmt.Sprintf("%d", fileSize))
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusOK {
+					t.Errorf("Expected status %d, got %d", http.StatusOK, w.Code)
+				}
+			})
+
+			t.Run("Guest deleteItem should return 410 Gone", func(t *testing.T) {
+				req := httptest.NewRequest("DELETE", path.Join("/api/v1/shares", shareName, "items", "file1.txt"), nil)
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusGone {
+					t.Errorf("Expected status %d, got %d", http.StatusGone, w.Code)
+				}
+			})
+
+			t.Run("Authenticated deleteItem should succeed on expired share", func(t *testing.T) {
+				req := httptest.NewRequest("DELETE", path.Join("/api/v1/shares", shareName, "items", "file1.txt"), nil)
+				req.SetBasicAuth("admin", "hupload")
+				w := httptest.NewRecorder()
+				api.ServeHTTP(w, req)
+
+				if w.Code != http.StatusOK {
+					t.Errorf("Expected status %d, got %d", http.StatusOK, w.Code)
+				}
+			})
+		})
+	}
+}

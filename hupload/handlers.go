@@ -127,6 +127,11 @@ func (h *Hupload) postItem(w http.ResponseWriter, r *http.Request) {
 	}
 	user, _ := auth.UserForRequest(r)
 
+	if user == "" && !share.IsValid() {
+		writeError(w, http.StatusGone, "Share expired")
+		return
+	}
+
 	if user == "" && (share.Options.Exposure != "both" && share.Options.Exposure != "upload") {
 		writeError(w, http.StatusUnauthorized, "unauthorized")
 		return
@@ -193,6 +198,11 @@ func (h *Hupload) deleteItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	user, _ := auth.UserForRequest(r)
+
+	if user == "" && !share.IsValid() {
+		writeError(w, http.StatusGone, "Share expired")
+		return
+	}
 
 	if user == "" && (share.Options.Exposure != "both" && share.Options.Exposure != "upload") {
 		writeError(w, http.StatusUnauthorized, "unauthorized")
@@ -343,6 +353,11 @@ func (h *Hupload) getItem(w http.ResponseWriter, r *http.Request) {
 
 	user, _ := auth.UserForRequest(r)
 
+	if user == "" && !share.IsValid() {
+		writeError(w, http.StatusGone, "Share expired")
+		return
+	}
+
 	if user == "" && (share.Options.Exposure != "both" && share.Options.Exposure != "download") {
 		writeError(w, http.StatusUnauthorized, "unauthorized")
 		return
@@ -405,6 +420,11 @@ func (h *Hupload) downloadShare(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user, _ := auth.UserForRequest(r)
+
+	if user == "" && !share.IsValid() {
+		writeError(w, http.StatusGone, "Share expired")
+		return
+	}
 
 	if user == "" && (share.Options.Exposure != "both" && share.Options.Exposure != "download") {
 		writeError(w, http.StatusUnauthorized, "unauthorized")
