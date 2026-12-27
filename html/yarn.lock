@@ -680,21 +680,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tabler/icons-react@npm:^3.59.0":
-  version: 3.59.0
-  resolution: "@tabler/icons-react@npm:3.59.0"
+"@tabler/icons-react@npm:^3.61.0":
+  version: 3.61.0
+  resolution: "@tabler/icons-react@npm:3.61.0"
   dependencies:
-    "@tabler/icons": "npm:3.59.0"
+    "@tabler/icons": "npm:3.61.0"
   peerDependencies:
     react: ">= 16"
-  checksum: 10c0/6daed704e2b47cf6e74b57978f0f003849d9ff31c08cdb583247607b38f95b9071d4a8fd4df39f5a8a109e35b31ef3e3269b3ac4bf195e0ed2a02cca92620372
+  checksum: 10c0/10e87f2c12ef914777a860a1ea1d04d8cb7a48dd727484c284c3827edeecd16cf49fcc2c1cb5889c07d25f109497fce657fe154170367f210c387e0da37bd977
   languageName: node
   linkType: hard
 
-"@tabler/icons@npm:3.59.0":
-  version: 3.59.0
-  resolution: "@tabler/icons@npm:3.59.0"
-  checksum: 10c0/8cd7403dff9ef9c252c9be145fb0665b0d5224803c9ecf64ba3c48ba206be62d3683038d870ee9f09a3cb000f325fd18c743fa9fcffa8a4afcfe6801db6f17cc
+"@tabler/icons@npm:3.61.0":
+  version: 3.61.0
+  resolution: "@tabler/icons@npm:3.61.0"
+  checksum: 10c0/87867d6bb15ac41bb40a3f473c6917792b2dd278a6e509bce5dcf9c2b926c18ad37cc0c818a01b8c4e73df6fe85e6d55c1479883900cf06200d68e9e46abf433
   languageName: node
   linkType: hard
 
@@ -1163,14 +1163,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.22.0":
-  version: 1.22.0
-  resolution: "axios@npm:1.22.0"
+"axios@npm:^1.23.0":
+  version: 1.23.0
+  resolution: "axios@npm:1.23.0"
   dependencies:
     follow-redirects: "npm:^1.16.2"
     form-data: "npm:^4.0.6"
     https-proxy-agent: "npm:^5.0.1"
-  checksum: 10c0/6005369fc75b99c53502c773c4576a33a4419800841060cb0e7b3e29c076cad0f1863eeab0924e507723194d539b6e1ed5879e1d2c75af7877627eea15a334db
+  checksum: 10c0/2a77b3eafb1499abc60edb3b506f572f17bfccaade4100d96c3a8a1589e907e65c0b26525cff1e9ecb125508cfe8118015ba5ad895b2edcb0884d9e9cef12fda
   languageName: node
   linkType: hard
 
@@ -2051,24 +2051,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next-browser-languagedetector@npm:^8.3.1":
-  version: 8.3.1
-  resolution: "i18next-browser-languagedetector@npm:8.3.1"
+"i18next-browser-languagedetector@npm:^8.3.2":
+  version: 8.3.2
+  resolution: "i18next-browser-languagedetector@npm:8.3.2"
   dependencies:
     "@babel/runtime": "npm:^7.29.2"
-  checksum: 10c0/ade531da53a054e5d2f35b69d104073ef3d5293c6fbf50c120639628fbc4785f3b709e21c1023f3e85ba0a4c8c5a99e6c8460d26e493bbdbca0bf1694fe91063
+  checksum: 10c0/c257c9bf1263c5642d4227212054d34f582d10eb1324d2c0f793ed9285cbf6c29a6d57177f1225505bbf0cbbfbf8f41d55ebd130fa0a81800835d4b56836020e
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.13":
-  version: 27.2.13
-  resolution: "i18next@npm:27.2.13"
+"i18next@npm:^27.2.16":
+  version: 27.2.16
+  resolution: "i18next@npm:27.2.16"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/1d14fb96787d5dc37bfd5e0f8a588689572e88e345a396cdf53b715e43fe3a0057addfbdc726dab682df2a690198b803491eaa27a54f125c640254736f420bec
+  checksum: 10c0/7028b5cef87ddd8e6c28287706f375a2119d146c3e7a9ab645b0716b89dec29ca82febefdd74e1c163e79b0eec6f99a7e2a3f20b458e4ad3805446080d223c47
   languageName: node
   linkType: hard
 
@@ -2404,12 +2404,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^18.4.2":
-  version: 18.4.2
-  resolution: "marked@npm:18.4.2"
+"marked@npm:^18.4.4":
+  version: 18.4.4
+  resolution: "marked@npm:18.4.4"
   bin:
     marked: bin/marked.js
-  checksum: 10c0/e1ac4f2f9b5db5a3bed6ab63fc18d92ecf36af6e879f5d6caeb5828b07cc822c30bc4f4e9a92e533374c8345f681cd78ef89c314ce7af513ad5c66feb444124b
+  checksum: 10c0/5601f49a977871485f63e164c7742d1ffbe266ac776981e4e7afcc8df50b8458d68f4cb049070171322f687a4f3d2bf4f6b4cdad60d33243fc61095f41ffaafa
   languageName: node
   linkType: hard
 
@@ -2870,9 +2870,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-i18next@npm:^18.0.3":
-  version: 18.0.3
-  resolution: "react-i18next@npm:18.0.3"
+"react-i18next@npm:^18.0.4":
+  version: 18.0.4
+  resolution: "react-i18next@npm:18.0.4"
   dependencies:
     html-parse-stringify: "npm:^4.0.1"
   peerDependencies:
@@ -2885,7 +2885,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10c0/69814ea0554b1aff2ef4fb105e965d9e81cfec069394bd0925004f0efbb746e498eb65988a741f9fff628ab0a9ca0c39969607837ed4370d640a51a84c34ce93
+  checksum: 10c0/e5064b41c3408be46c83844832900646b73bc2230ac09ce282f8f98cf9120f0687f2e37d43de3fbd342b37fea577ac93360281b38e8b952528a580e7f3b491ae
   languageName: node
   linkType: hard
 
@@ -3546,25 +3546,25 @@ __metadata:
     "@mantine/core": "npm:^9.9.1"
     "@mantine/dropzone": "npm:^9.9.1"
     "@mantine/hooks": "npm:^9.9.1"
-    "@tabler/icons-react": "npm:^3.59.0"
+    "@tabler/icons-react": "npm:^3.61.0"
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.3.0"
     "@typescript-eslint/eslint-plugin": "npm:^8.76.0"
     "@typescript-eslint/parser": "npm:^8.76.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
-    axios: "npm:^1.22.0"
+    axios: "npm:^1.23.0"
     eslint: "npm:^10.17.0"
     eslint-plugin-react-hooks: "npm:^7.1.1"
     eslint-plugin-react-refresh: "npm:^0.5.8"
-    i18next: "npm:^27.2.13"
-    i18next-browser-languagedetector: "npm:^8.3.1"
-    marked: "npm:^18.4.2"
+    i18next: "npm:^27.2.16"
+    i18next-browser-languagedetector: "npm:^8.3.2"
+    marked: "npm:^18.4.4"
     postcss: "npm:^8.5.35"
     postcss-preset-mantine: "npm:^1.18.0"
     postcss-simple-vars: "npm:^7.0.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-i18next: "npm:^18.0.3"
+    react-i18next: "npm:^18.0.4"
     react-router-dom: "npm:^7.18.8"
     typescript: "npm:^7.0.2"
     vite: "npm:^8.4.4"
